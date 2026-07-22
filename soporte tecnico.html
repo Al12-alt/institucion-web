@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte Técnico - Logo Fox</title>
+    <style>
+        /* Estructura Principal con Grid */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: grid;
+            grid-template-areas: 
+                "header header"
+                "nav nav"
+                "content sidebar"
+                "footer footer";
+            grid-template-columns: 1fr 300px;
+            grid-template-rows: auto auto 1fr auto;
+            min-height: 100vh;
+            background-color: #f4f7f6;
+        }
+
+        /* --- HEADER: PUNTO MEDIO (12px) --- */
+        header {
+            grid-area: header;
+            background-color: #0d8696;
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header img {
+            height: 50px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        header img:hover { transform: rotate(-5deg) scale(1.1); }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- MENÚ: PUNTO MEDIO (12px) --- */
+        nav {
+            grid-area: nav;
+            background-color: #e67e22; 
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            padding: 12px 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after { width: 100%; }
+        nav a:hover { background-color: rgba(0,0,0,0.1); }
+
+        /* --- CONTENIDO --- */
+        main {
+            grid-area: content;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .soporte-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 500px;
+            opacity: 0; /* Para el efecto de entrada con JS */
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .soporte-form.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .soporte-form h2 {
+            margin-top: 0;
+            color: #0d8696;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 10px;
+        }
+
+        fieldset {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            padding: 20px;
+            transition: transform 0.3s ease, border-color 0.3s;
+        }
+
+        fieldset:hover {
+            border-color: #0d8696;
+            transform: scale(1.02);
+        }
+
+        legend {
+            font-weight: bold;
+            color: #e67e22;
+            padding: 0 10px;
+        }
+
+        /* BOTÓN WHATSAPP INTERACTIVO */
+        .btn-whatsapp {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #25d366;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-sizing: border-box;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128c7e;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        /* --- BARRA LATERAL --- */
+        aside {
+            grid-area: sidebar;
+            background-color: #ffffff;
+            padding: 25px;
+            border-left: 1px solid #eee;
+        }
+
+        aside h3 {
+            color: #2d2d2d;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .task-list { list-style: none; padding: 0; }
+
+        .task-list li {
+            padding: 12px 10px;
+            border-bottom: 1px solid #f9f9f9;
+            color: #666;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+            left: -10px;
+            opacity: 0;
+        }
+
+        .task-list li.show {
+            left: 0;
+            opacity: 1;
+        }
+
+        .task-list li:hover {
+            background-color: #f0fafa;
+            color: #0d8696;
+            padding-left: 15px;
+        }
+
+        .note-box {
+            background-color: #fff9f4;
+            border-left: 4px solid #e67e22;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            grid-area: footer;
+            background-color: #2d2d2d;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="zorro1.png" alt="Logo Fox">
+        <h1>Sistema de Gestión</h1>
+    </header>
+
+    <nav>
+        <a href="index.php">Inicio</a>
+        <a href="usuarios.html">Usuarios</a>
+        <a href="barra de tarea.html">Barra de Tareas</a>
+        <a href="soporte.html">Soporte Técnico</a>
+    </nav>
+
+    <main>
+        <div class="soporte-form" id="soporteCard">
+            <h2>Soporte Técnico</h2>
+            
+            <p style="color: #666; font-size: 0.95rem; margin-bottom: 20px;">
+                ¿Tienes dudas o problemas con tu acceso? Contacta directamente con nosotros.
+            </p>
+
+            <fieldset>
+                <legend>Contacto Directo</legend>
+                <p style="font-size: 0.9rem; color: #444; margin-bottom: 15px;">
+                    Haz clic abajo para chatear con soporte al <strong style="color:#e67e22;">0424-6338849</strong>:
+                </p>
+                <a href="https://wa.me/584246338849" target="_blank" class="btn-whatsapp">
+                    CHATEAR POR WHATSAPP
+                </a>
+            </fieldset>
+
+            <fieldset>
+                <legend>Información</legend>
+                <p style="font-size: 0.85rem; color: #777; margin: 0;">
+                    Atención de lunes a viernes. Por favor, sea paciente con los tiempos de respuesta.
+                </p>
+            </fieldset>
+        </div>
+    </main>
+     
+    <aside>
+        <h3>PANEL DE CONTROL</h3>
+        <ul class="task-list" id="sidebarList">
+            <li>🔸 Tareas destacadas</li>
+            <li>🔸 Panel de programación</li>
+            <li>🔸 Registro de usuarios</li>
+            <li>🔸 Notas de actualización</li>
+        </ul>
+
+        <div class="note-box">
+            <strong>Nota importante:</strong><br>
+            Si tiene alguna duda o ha perdido su acceso, por favor comuníquese con soporte técnico.
+        </div>
+    </aside>
+
+    <footer>
+        <p>POWERED BY ALEX &copy; 2026 | Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Efecto de entrada para la tarjeta de soporte
+            const card = document.getElementById('soporteCard');
+            setTimeout(() => {
+                card.classList.add('visible');
+            }, 100);
+
+            // 2. Carga secuencial de la lista lateral
+            const items = document.querySelectorAll('.task-list li');
+            items.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('show');
+                }, 300 + (index * 150));
+            });
+
+            // 3. Log de consola interactivo (puedes ver esto en F12)
+            console.log("Sistema de Soporte Fox Cargado Correctamente.");
+        });
+    </script>
+
+</body>
+</html>

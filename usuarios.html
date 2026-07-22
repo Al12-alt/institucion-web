@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión - Logo Fox</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            display: grid;
+            grid-template-areas: 
+                "header header"
+                "nav nav"
+                "content sidebar"
+                "footer footer";
+            grid-template-columns: 1fr 300px;
+            grid-template-rows: auto auto 1fr auto;
+            min-height: 100vh;
+            background: #f4f7f6;
+        }
+
+        /* --- HEADER: PUNTO MEDIO (12px) --- */
+        header {
+            grid-area: header;
+            background-color: #0d8696;
+            color: white;
+            padding: 12px 30px; 
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header img { height: 50px; width: auto; }
+        header h1 { margin: 0; font-size: 1.5rem; text-transform: uppercase; }
+
+        /* --- NAV: PUNTO MEDIO (12px) --- */
+        nav {
+            grid-area: nav;
+            background-color: #e67e22; 
+            display: flex;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 25px; 
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        /* Línea interactiva debajo de los enlaces */
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after { width: 100%; }
+        nav a:hover { background-color: rgba(0,0,0,0.1); }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        main {
+            grid-area: content;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .usuarios-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .header-tabla {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header-tabla h2 { color: #0d8696; margin: 0; }
+
+        #buscarUsuario {
+            padding: 10px 15px;
+            border: 2px solid #eee;
+            border-radius: 5px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        #buscarUsuario:focus { border-color: #0d8696; width: 250px; }
+
+        /* --- TABLA INTERACTIVA --- */
+        table { width: 100%; border-collapse: collapse; }
+        table th { text-align: left; padding: 15px; background: #fafafa; color: #0d8696; text-transform: uppercase; font-size: 0.8rem; }
+        table td { padding: 15px; border-bottom: 1px solid #eee; transition: 0.3s; }
+        
+        /* Efecto de iluminación al pasar el mouse */
+        table tr:hover td {
+            background-color: #fff9f4;
+            color: #e67e22;
+            transform: scale(1.01);
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.7rem;
+            background: #e0f2f1;
+            color: #0d8696;
+        }
+
+        /* --- SIDEBAR --- */
+        aside {
+            grid-area: sidebar;
+            background: white;
+            padding: 30px;
+            border-left: 1px solid #eee;
+        }
+
+        .task-list { list-style: none; padding: 0; }
+        .task-list li {
+            padding: 12px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .task-list li:hover { background: #0d8696; color: white; padding-left: 20px; }
+
+        footer { grid-area: footer; background: #2d2d2d; color: white; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="zorro1.png" alt="Logo">
+        <h1>Gestión de Usuarios</h1>
+    </header>
+
+    <nav>
+        <a href="index.php">Inicio</a>
+        <a href="usuarios.html">Usuarios</a>
+        <a href="barra de tarea.html">Barra de tareas</a>
+        <a href="soporte tecnico.html">Soporte técnico</a>
+    </nav>
+
+    <main>
+        <div class="usuarios-container">
+            <div class="header-tabla">
+                <h2>Miembros del Sistema</h2>
+                <input type="text" id="buscarUsuario" placeholder="🔍 Buscar por nombre...">
+            </div>
+
+            <table id="tablaUsuarios">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre Completo</th>
+                        <th>Email</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#001</td>
+                        <td><strong>Alex Smith</strong></td>
+                        <td>alex.smith@fox.com</td>
+                        <td><span class="badge">ACTIVO</span></td>
+                    </tr>
+                    <tr>
+                        <td>#002</td>
+                        <td><strong>María García</strong></td>
+                        <td>m.garcia@fox.com</td>
+                        <td><span class="badge">ACTIVO</span></td>
+                    </tr>
+                    <tr>
+                        <td>#003</td>
+                        <td><strong>Gabriel Sandrea</strong></td>
+                        <td>g.sandrea@fox.com</td>
+                        <td><span class="badge">ACTIVO</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <aside>
+        <h3>CENTRAL DE TAREAS</h3>
+        <ul class="task-list">
+            <li>🔸 Revisar Servidores</li>
+            <li>🔸 Backup Semanal</li>
+            <li>🔸 Soporte Pendiente</li>
+        </ul>
+    </aside>
+
+    <footer>
+       <p>POWERED BY ALEX © 2026 | Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        // BUSCADOR EN TIEMPO REAL CON EFECTO
+        document.getElementById('buscarUsuario').addEventListener('keyup', function() {
+            let filtro = this.value.toLowerCase();
+            let filas = document.querySelectorAll('#tablaUsuarios tbody tr');
+
+            filas.forEach(fila => {
+                let texto = fila.innerText.toLowerCase();
+                if(texto.includes(filtro)) {
+                    fila.style.display = "";
+                    fila.style.opacity = "1";
+                } else {
+                    fila.style.display = "none";
+                    fila.style.opacity = "0";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

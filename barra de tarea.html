@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barra de Tareas - Logo Fox</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            display: grid;
+            grid-template-areas: 
+                "header header"
+                "nav nav"
+                "content sidebar"
+                "footer footer";
+            grid-template-columns: 1fr 300px;
+            grid-template-rows: auto auto 1fr auto;
+            min-height: 100vh;
+            background-color: #f4f7f6;
+        }
+
+        /* --- HEADER (PUNTO MEDIO 12px) --- */
+        header {
+            grid-area: header;
+            background-color: #0d8696;
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        header img { height: 50px; }
+        header h1 { margin: 0; font-size: 1.5rem; text-transform: uppercase; }
+
+        /* --- NAV CON DESPLAZAMIENTO ESTILO USUARIOS --- */
+        nav {
+            grid-area: nav;
+            background-color: #e67e22; 
+            display: flex;
+            justify-content: center;
+            position: relative; /* Para que el indicador flote */
+            overflow: hidden;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 25px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            z-index: 2; /* Texto por encima del efecto */
+            transition: color 0.3s;
+        }
+
+        /* EL INDICADOR: Ahora con el estilo de la página de usuarios */
+        .nav-indicator {
+            position: absolute;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.15); /* Efecto de oscurecimiento naranja */
+            top: 0;
+            left: 0;
+            width: 0;
+            z-index: 1;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            border-bottom: 4px solid white; /* La barrita blanca de usuarios */
+            box-sizing: border-box;
+        }
+
+        /* --- CONTENIDO --- */
+        main {
+            grid-area: content;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .task-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 4px solid #0d8696;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .task-card:hover { transform: translateY(-5px); border-top-color: #e67e22; }
+
+        .progress-container {
+            background: #eee;
+            border-radius: 10px;
+            height: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        .progress-bar { background: #0d8696; height: 100%; width: 0%; transition: width 0.8s; }
+
+        /* --- SIDEBAR --- */
+        .sidebar-container {
+            grid-area: sidebar;
+            background-color: #ffffff;
+            padding: 25px;
+            border-left: 1px solid #eee;
+        }
+
+        .important-note {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #fffaf5;
+            border-left: 4px solid #e67e22;
+        }
+
+        footer { grid-area: footer; background: #2d2d2d; color: white; text-align: center; padding: 20px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="zorro1.png" alt="Logo">
+        <h1>Gestión de Tareas</h1>
+    </header>
+
+    <nav id="mainNav">
+        <div class="nav-indicator" id="navIndicator"></div>
+        <a href="index.php" class="nav-link">Inicio</a>
+        <a href="usuarios.html" class="nav-link">Usuarios</a>
+        <a href="barra de tarea.html" class="nav-link">Barra de Tareas</a>
+        <a href="soporte tecnico.html" class="nav-link">Soporte Técnico</a>
+    </nav>
+
+    <main>
+        <div class="task-card" onclick="ejecutar(this)">
+            <span style="font-size: 2.5rem;">💾</span>
+            <h3>Backup SQL</h3>
+            <p>Respaldo de base de datos</p>
+            <div class="progress-container"><div class="progress-bar"></div></div>
+        </div>
+        <div class="task-card" onclick="ejecutar(this)">
+            <span style="font-size: 2.5rem;">🌐</span>
+            <h3>Estatus de Red</h3>
+            <p>Verificar Firewall</p>
+            <div class="progress-container"><div class="progress-bar"></div></div>
+        </div>
+    </main>
+
+    <aside class="sidebar-container">
+        <h3>ESTADO / NOTAS</h3>
+        <p>🔸 Servidor: <strong style="color: green;">Online</strong></p>
+        <div class="important-note">
+            <strong>Nota:</strong> Si pierde su acceso, contacte a soporte por WhatsApp.
+        </div>
+    </aside>
+
+    <footer>
+        <p>POWERED BY ALEX © 2026 | Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        const nav = document.getElementById('mainNav');
+        const indicator = document.getElementById('navIndicator');
+        const links = document.querySelectorAll('.nav-link');
+
+        function mover(el) {
+            indicator.style.width = `${el.offsetWidth}px`;
+            indicator.style.left = `${el.offsetLeft}px`;
+            indicator.style.opacity = "1";
+        }
+
+        links.forEach(link => {
+            link.addEventListener('mouseenter', (e) => mover(e.target));
+        });
+
+        nav.addEventListener('mouseleave', () => {
+            indicator.style.opacity = "0"; // Se desvanece al salir
+        });
+
+        function ejecutar(card) {
+            const bar = card.querySelector('.progress-bar');
+            bar.style.width = "100%";
+            setTimeout(() => {
+                alert("Proceso completado.");
+                bar.style.width = "0%";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
